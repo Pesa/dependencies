@@ -50,7 +50,7 @@ FLAC=1.5.0
 SPEEX=1.2.1
 AMF=1.5.3
 OPUS=1.6.1
-SVT_AV1=3.1.2
+SVT_AV1=4.3.0
 SHADERC=2026.3
 SPIRV_HEADERS=vulkan-sdk-1.4.357.0
 VULKAN_HEADERS=1.4.329
@@ -85,41 +85,8 @@ OPENH264_BINARY="libopenh264-$OPENH264-$OPENH264_PLATFORM.$OPENH264_ABI.so"
 # Disabled list: av1_qsv h264_qsv hevc_qsv mjpeg_qsv mpeg2_qsv vc1_qsv vp8_qsv vp9_qsv
 # av1_nvenc h264_nvenc hevc_nvenc libxvid libtwolame libgsm libgsm_ms
 # ilbc libilbc libopencore_amrnb libopenjpeg libvo_amrwbenc libjxl libcodec2 hap librav1e
-FFMPEG_ENCODER_LIST=""\
-"a64multi a64multi5 aac libfdk_aac ac3 adpcm_adx "\
-"adpcm_argo adpcm_g722 adpcm_g726 adpcm_g726le adpcm_ima_alp adpcm_ima_amv "\
-"adpcm_ima_apm adpcm_ima_qt adpcm_ima_ssi adpcm_ima_wav adpcm_ima_ws adpcm_ms "\
-"adpcm_swf adpcm_yamaha alac alias_pix amv anull "\
-"apng ass asv1 asv2 av1_amf "\
-"av1_vaapi av1_vulkan ayuv bitpacked bmp cinepak "\
-"cljr dca dfpwm dnxhd dpx dvbsub "\
-"dvdsub dvvideo exr ffv1 ffv1_vulkan ffvhuff flac "\
-"flashsv flashsv2 flv g723_1 gif h261 "\
-"h263 h263_v4l2m2m h263p h264_amf "\
-"h264_v4l2m2m h264_vaapi h264_vulkan hdr hevc_amf "\
-"hevc_v4l2m2m hevc_vaapi hevc_vulkan huffyuv jpegls "\
-"jpeg2000 libaom libaom_av1 libmp3lame "\
-"libopenh264 libopus libschroedinger libspeex libsvtav1 libtheora "\
-"libvorbis libvpx_vp8 libvpx_vp9 libwebp "\
-"libwebp_anim mjpeg mjpeg_vaapi mlp "\
-"mp2 mp2fixed mpeg1video mpeg2video mpeg2_vaapi "\
-"mpeg4 mpeg4_v4l2m2m msmpeg4v2 msmpeg4v3 msvideo1 nellymoser "\
-"opus pam pbm pcm_alaw pcm_f32be pcm_f32le "\
-"pcm_f64be pcm_f64le pcm_mulaw pcm_s16be pcm_s16be_planar pcm_s16le "\
-"pcm_s16le_planar pcm_s24be pcm_s24le pcm_s24le_planar pcm_s32be pcm_s32le "\
-"pcm_s32le_planar pcm_s8 pcm_s8_planar pcm_u16be pcm_u16le pcm_u24be "\
-"pcm_u24le pcm_u32be pcm_u32le pcm_u8 pcx pgm "\
-"pgmyuv phm png ppm qoi qtrle "\
-"r10k r210 ra_144 rawvideo roq roq_dpcm "\
-"rpza rv10 rv20 s302m sbc sgi "\
-"smc snow sonic sonic_ls speedhq srt "\
-"ssa subrip sunrast svq1 targa text "\
-"tiff truehd tta ttml utvideo v210 "\
-"v308 v408 v410 vc1_v4l2m2m vc2 "\
-"vnull vorbis vp8_v4l2m2m vp8_vaapi "\
-"vp9_vaapi wavpack wbmp webvtt wmav1 wmav2 "\
-"wmv1 wmv2 wrapped_avframe xbm xface xsub "\
-"xwd y41p yuv4 zlib zmbv"
+# Local: minimal set of modern encoders, plus H.264 for compatibility.
+FFMPEG_ENCODER_LIST="libsvtav1 libvpx_vp9 libopenh264 ffv1 libopus aac flac pcm_s16le"
 FFMPEG_ENCODERS=""
 for encoder in $FFMPEG_ENCODER_LIST; do
   if [ -z "$FFMPEG_ENCODERS" ]; then
@@ -207,7 +174,7 @@ b33cc4934322bcbf6efcbacf49e3ca01aadbea4114ec9589d1b1e9d20f72954b  libvorbis-$LIB
 1020f184046187baa2985dbde38e0691f49c44088bca7a1842b0236c6081dc0a  libvpx-$LIBVPX.tar.gz
 6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1  opus-$OPUS.tar.gz
 4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea  speex-$SPEEX.tar.gz
-084720e7818cec7cb38d31ab478478b910d643fe5b13fc2cfcbd9da9c9d5c84b  SVT-AV1-$SVT_AV1.tar.gz
+6ac19aa4f10f8f6ffbf68a455bead75544a7083319a5e1b3728c1a888401a17d  SVT-AV1-$SVT_AV1.tar.gz
 ee493ccf1b3038b4ef2fe024664c5eb2dc4bcc1f6b05b33e3909de0e19c81024  shaderc-$SHADERC.tar.gz
 4d703067a7e06331ccb37bdfed3f9b7879cc61969a2689ae95c95db34a47ff07  SPIRV-Headers-$SPIRV_HEADERS.tar.gz
 7ea67aabccdecc6ef616b4c243f563ac9bca945a63d4f4cca21f1bbcd828b18e  Vulkan-Headers-$VULKAN_HEADERS.tar.gz
@@ -241,6 +208,7 @@ Libs.private: -lstdc++
 Cflags: -I\${includedir}
 EOF
 
+if false; then
 echo "Building LAME"
 rm -fr "lame-$LAME"
 tar xf "lame-$LAME.tar.gz"
@@ -251,6 +219,7 @@ cd build
 make -j "$NPROCS"
 make install
 cd ../..
+fi
 
 echo "Building libvpx..."
 rm -fr "libvpx-$LIBVPX"
@@ -258,11 +227,12 @@ tar xf "libvpx-$LIBVPX.tar.gz"
 cd "libvpx-$LIBVPX"
 mkdir build-ds
 cd build-ds
-../configure --prefix="$DEPSINSTALLDIR" --disable-shared --enable-static --enable-pic --disable-examples --disable-tools --disable-docs --enable-vp8 --enable-vp9
+../configure --prefix="$DEPSINSTALLDIR" --disable-shared --enable-static --enable-pic --disable-examples --disable-tools --disable-docs --disable-vp8 --enable-vp9 --disable-vp9-decoder
 make -j "$NPROCS"
 make install
 cd ../..
 
+if false; then
 echo "Building fdk-aac..."
 rm -fr "fdk-aac-stripped-$FDK_AAC"
 tar xf "fdk-aac-stripped-$FDK_AAC.tar.gz"
@@ -345,6 +315,7 @@ cd "amf-headers-v$AMF/AMF"
 mkdir -p "$DEPSINSTALLDIR/include/AMF"
 cp -a core components "$DEPSINSTALLDIR/include/AMF"
 cd ../..
+fi
 
 echo "Building libopus..."
 rm -fr "opus-$OPUS"
@@ -352,7 +323,7 @@ tar xf "opus-$OPUS.tar.gz"
 cd "opus-$OPUS"
 mkdir build
 cd build
-../configure --prefix="$DEPSINSTALLDIR" --enable-static --disable-shared --with-pic --disable-doc
+../configure --prefix="$DEPSINSTALLDIR" --enable-static --disable-shared --with-pic --disable-doc --disable-extra-programs
 make -j "$NPROCS"
 make install
 cd ../..
@@ -361,11 +332,12 @@ echo "Building SVT-AV1..."
 rm -fr SVT-AV1-v$SVT_AV1-*
 tar xf "SVT-AV1-$SVT_AV1.tar.gz"
 cd SVT-AV1-v$SVT_AV1-*
-cmake -B build-ds -G Ninja -DCMAKE_INSTALL_PREFIX="$DEPSINSTALLDIR" -DCMAKE_PREFIX_PATH="$DEPSINSTALLDIR" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF
+cmake -B build-ds -G Ninja -DCMAKE_INSTALL_PREFIX="$DEPSINSTALLDIR" -DCMAKE_PREFIX_PATH="$DEPSINSTALLDIR" -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF -DBUILD_TESTING=OFF -DBUILD_APPS=OFF
 cmake --build build-ds --parallel
 cmake --install build-ds
 cd ..
 
+if false; then
 echo "Building Vulkan-Headers..."
 rm -fr "Vulkan-Headers-$VULKAN_HEADERS"
 tar xf "Vulkan-Headers-$VULKAN_HEADERS.tar.gz"
@@ -395,6 +367,7 @@ cmake -B build-ds -G Ninja -DCMAKE_INSTALL_PREFIX="$DEPSINSTALLDIR" -DCMAKE_PREF
 cmake --build build-ds --parallel
 cmake --install build-ds
 cd ..
+fi
 
 echo "Building ffmpeg..."
 rm -fr "ffmpeg-$FFMPEG_VERSION"
@@ -407,12 +380,11 @@ cd build
   --extra-cflags="-I$DEPSINSTALLDIR/include" \
   --extra-ldflags="-L$DEPSINSTALLDIR/lib" --extra-ldflags="-L$DEPSINSTALLDIR/lib64" \
   --extra-ldsoflags="-Wl,-rpath,XORIGIN" \
-  --disable-all --disable-autodetect --enable-libmp3lame --enable-libvpx --enable-zlib --enable-libwebp \
-  --enable-libfdk-aac --enable-libaom --enable-libvorbis --enable-libtheora --enable-libspeex --enable-libopenh264 \
-  --enable-v4l2-m2m --enable-vaapi --enable-amf --enable-libopus --enable-libsvtav1 \
-  --enable-vulkan --glslc="$DEPSINSTALLDIR/bin/glslc" \
+  --disable-all --disable-autodetect --disable-network --disable-doc --enable-libvpx --enable-zlib \
+  --enable-libopenh264 \
+  --enable-libopus --enable-libsvtav1 \
   --enable-avcodec --enable-avformat --enable-avutil --enable-swresample --enable-swscale \
-  --enable-muxer=avi,matroska,mov,mp3,mp4,wav \
+  --enable-muxer=matroska,mp4,wav \
   --enable-protocol=file \
   $FFMPEG_ENCODERS
 
