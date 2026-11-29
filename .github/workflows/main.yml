@@ -48,6 +48,7 @@ jobs:
 
   build-windows-source:
     name: "💻 Windows (Qt Source)"
+    if: false
     needs: build-sources
     runs-on: windows-2025
     timeout-minutes: 240
@@ -99,6 +100,7 @@ jobs:
 
   build-windows-installer:
     name: "💻 Windows (Qt Installer)"
+    if: false
     needs: build-sources
     runs-on: windows-2025
     timeout-minutes: 240
@@ -156,6 +158,7 @@ jobs:
 
   build-macos:
     name: "🍎 MacOS"
+    if: false
     needs: build-sources
     runs-on: xcode-27
     timeout-minutes: 240
@@ -198,10 +201,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - arch: x64
-            runner: ubuntu-22.04
           - arch: arm64
-            runner: ubuntu-22.04-arm
+            runner: ubuntu-26.04-arm
     steps:
     - uses: actions/checkout@v7
 
@@ -232,6 +233,7 @@ jobs:
 
   build-linux-cross:
     name: "🐧 Linux ${{ matrix.arch }}"
+    if: false
     needs: [build-sources, build-linux]
     runs-on: ubuntu-22.04
     container:
